@@ -2,19 +2,19 @@ package org.kairos;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.LinkedBlockingQueue;
 
 public class TopicManager {
     private static TopicManager INSTANCE;
     private static final int SECONDS_TO_DELETION = 10;
     private final ConcurrentHashMap<String, Topic> topicPool;
-    private final ArrayBlockingQueue<Topic> deleteQueue;
+    private final LinkedBlockingQueue<Topic> deleteQueue;
     private final DeleteScheduler deleteScheduler;
 
     private TopicManager() {
         this.topicPool = new ConcurrentHashMap<>();
-        this.deleteQueue = new ArrayBlockingQueue<>(10);
+        this.deleteQueue = new LinkedBlockingQueue<>(10);
         this.deleteScheduler = new DeleteScheduler();
     }
 

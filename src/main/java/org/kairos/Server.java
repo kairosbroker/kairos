@@ -1,5 +1,7 @@
 package org.kairos;
 
+import org.kairos.dashboard.Dashboard;
+
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -18,6 +20,8 @@ public class Server {
 
     public void run() throws IOException {
         ServerSocket ss = new ServerSocket(args.getPort());
+        Dashboard dash = new Dashboard();
+        dash.start();
 
         try {
             while (true) {

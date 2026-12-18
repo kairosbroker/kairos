@@ -53,11 +53,11 @@ public class Topic {
         return msgs.size();
     }
 
-    public String consume() throws InterruptedException {
+    public synchronized String consume() throws InterruptedException {
         return msgs.poll(2, TimeUnit.SECONDS);
     }
 
-    public void publish(String data) throws InterruptedException {
+    public synchronized void publish(String data) throws InterruptedException {
         msgs.put(data);
     }
 

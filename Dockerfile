@@ -6,13 +6,14 @@ WORKDIR app/
 
 COPY entrypoint entrypoint
 COPY gradle/ gradle/
+COPY .gradle/ .gradle/
 COPY gradlew gradlew
 COPY build.gradle build.gradle
 COPY src/ src/
 
 FROM base AS copied_files
 
-RUN ./gradlew build
+RUN --network=host ./gradlew build
 
 FROM copied_files AS compiled
 

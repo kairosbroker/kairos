@@ -3,8 +3,8 @@ services:
     env_file: .env
     container_name: kairos
     build:
-      dockerfile: Dockerfile
       context: .
+      dockerfile: Dockerfile
       args:
         - SERVER_PORT=${SERVER_PORT}
         - MAX_THREADS=${MAX_THREADS}
