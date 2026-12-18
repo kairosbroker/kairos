@@ -32,8 +32,8 @@ public class Dashboard extends Thread {
                 IO.println(KAIROS_HEADER);
                 IO.println(HIDE_CURSOR);
                 IO.println();
-                IO.println("Outgoing: " + outgoing + " messages in the last " + ((float) TIME_INTERVAL) / 1000 + "seconds");
-                IO.println("Incoming: " + incoming + " messages in the last " + ((float) TIME_INTERVAL) / 1000 + "seconds");
+                IO.println("Outgoing: " + outgoing + " messages in the last " + ((float) TIME_INTERVAL) / 1000 + " seconds");
+                IO.println("Incoming: " + incoming + " messages in the last " + ((float) TIME_INTERVAL) / 1000 + " seconds");
 
                 sleep(TIME_INTERVAL);
             }

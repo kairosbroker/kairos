@@ -13,7 +13,7 @@ COPY src/ src/
 
 FROM base AS copied_files
 
-RUN --network=host ./gradlew build
+RUN ./gradlew build
 
 FROM copied_files AS compiled
 
